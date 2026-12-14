@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+venv/
+
+# Data: use DVC for datasets
+data/*
+!data/.gitkeep
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+!data/interim/
+data/interim/*
+!data/interim/.gitkeep
+!data/processed/
+data/processed/*
+!data/processed/.gitkeep
+!data/reports/
+data/reports/*
+!data/reports/.gitkeep
+
+# Privacy and runtime logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Airflow, MLflow, and notebooks
+airflow.db
+airflow.cfg
+standalone_admin_password.txt
+mlruns/
+mlartifacts/
+.ipynb_checkpoints/
+
+# Local environment and secrets
+.env
+.secrets/
+
+# OS
+.DS_Store
+Thumbs.db

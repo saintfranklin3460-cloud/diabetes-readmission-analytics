@@ -1,37 +1,55 @@
-# Data Dictionary (v0.1, preliminary)
+# Data Dictionary
 
-**Source:** Diabetes 130-US Hospitals for Years 1999-2008, UCI Machine Learning Repository, ID 296 (Clore et al., 2014). Licence: CC BY 4.0.
-**Files:** `diabetic_data.csv` (101,766 encounters, 50 columns incl. two IDs and the target) and `IDS_mapping.csv` (lookup for the three `*_id` fields).
-**Status:** Written from the UCI documentation before profiling. Missingness figures and value sets are confirmed in Sprint 1 (Module 3). In the raw CSV, missing values appear as `?`.
+**Source:** UCI Diabetes 130-US Hospitals for Years 1999-2008.
+**Raw files:** `diabetic_data.csv` (101,766 encounters, 50 columns) and
+`IDs_mapping.csv` (admission, discharge, and source ID labels).
+**Processed file:** `data/processed/readmission_clean.csv`
+and `readmission_clean.parquet`.
 
-| Field | Type | Role | Description | Fairness / privacy note |
-|---|---|---|---|---|
-| encounter_id | ID | Key | Unique encounter identifier | Drop from features |
-| patient_nbr | ID | Group key | Unique patient identifier; used only for patient-level train/test splits | Drop from features; never link externally |
-| race | Categorical | Audit attribute | Caucasian, African American, Hispanic, Asian, Other | Protected; excluded from model inputs, used for audit |
-| gender | Categorical | Audit attribute | Male, Female, Unknown/Invalid | Protected; audit only |
-| age | Ordinal | Feature + audit | 10-year bands, [0-10) to [90-100) | Protected; regrouped for audit (e.g. <30, 30-59, 60+) |
-| weight | Categorical | Candidate feature | Weight band | Expected to be almost entirely missing; likely dropped |
-| admission_type_id | Categorical | Feature | Emergency, urgent, elective, etc. (see IDS_mapping) | Check as proxy |
-| discharge_disposition_id | Categorical | Feature | Discharge destination (home, facility, expired, etc.) | Exclude expired/hospice from cohort |
-| admission_source_id | Categorical | Feature | Referral, emergency room, transfer, etc. | Check as proxy |
-| time_in_hospital | Integer | Feature | Days from admission to discharge (1-14) | |
-| payer_code | Categorical | Candidate feature | Payer type | Possible socioeconomic proxy; test before use |
-| medical_specialty | Categorical | Candidate feature | Admitting physician specialty | High missingness expected |
-| num_lab_procedures | Integer | Feature | Lab tests during encounter | |
-| num_procedures | Integer | Feature | Non-lab procedures during encounter | |
-| num_medications | Integer | Feature | Distinct medications administered | |
-| number_outpatient | Integer | Feature | Outpatient visits in prior year | |
-| number_emergency | Integer | Feature | Emergency visits in prior year | |
-| number_inpatient | Integer | Feature | Inpatient visits in prior year | |
-| diag_1, diag_2, diag_3 | Categorical | Feature | Primary, secondary, additional diagnoses (ICD-9 codes) | Group into clinical categories |
-| number_diagnoses | Integer | Feature | Diagnoses entered for the encounter | |
-| max_glu_serum | Categorical | Feature | Serum glucose result category | "None" means not measured |
-| A1Cresult | Categorical | Feature | HbA1c result category | "None" means not measured |
-| 23 medication fields | Categorical | Feature | metformin, repaglinide, nateglinide, chlorpropamide, glimepiride, acetohexamide, glipizide, glyburide, tolbutamide, pioglitazone, rosiglitazone, acarbose, miglitol, troglitazone, tolazamide, examide, citoglipton, insulin, glyburide-metformin, glipizide-metformin, glimepiride-pioglitazone, metformin-rosiglitazone, metformin-pioglitazone. Values: No, Steady, Up, Down | Very sparse fields may be dropped |
-| change | Categorical | Feature | Whether diabetes medication was changed | |
-| diabetesMed | Categorical | Feature | Whether any diabetes medication was prescribed | |
-| readmitted | Categorical | **Target** | `<30`, `>30`, `NO`. Converted to binary: `<30` = 1, otherwise 0 | Label bias risk: reflects access to care (Module 1, risk E2) |
+| Field | Type | Role | Source | Transformation | Sensitivity |
+|---|---|---|---|---|---|
+| enc_pseudo_id | String | Key | encounter_id | Salted SHA-256 pseudonym | Restricted pseudonymous |
+| pat_pseudo_id | String | Group key | patient_nbr | Salted SHA-256 pseudonym; original excluded | Restricted pseudonymous |
+| race | Categorical | Fairness audit | race | `?`/missing grouped to Unknown; rare categories to Other | Protected quasi-ID |
+| gender | Categorical | Fairness audit | gender | Unknown/Invalid rows removed | Protected |
+| age | Categorical ordinal | Feature/audit | age | 10-year bracket retained | Protected quasi-ID |
+| age_midpoint | Numeric | Feature | age | Midpoint of each bracket | Re-identification risk |
+| admission_type_id_description | Categorical | Feature | admission_type_id | Joined from IDS_mapping | Internal |
+| discharge_disposition_id_description | Categorical | Feature | discharge_disposition_id | Joined from IDS_mapping | Internal |
+| admission_source_id_description | Categorical | Feature | admission_source_id | Joined from IDS_mapping | Internal |
+| time_in_hospital | Integer | Feature | raw | Numeric 1-14 | Internal |
+| num_lab_procedures | Integer | Feature | raw | Numeric | Internal |
+| num_procedures | Integer | Feature | raw | Numeric | Internal |
+| num_medications | Integer | Feature | raw | Numeric | Internal |
+| number_outpatient | Integer | Feature | raw | Numeric | Internal |
+| number_emergency | Integer | Feature | raw | Numeric | Internal |
+| number_inpatient | Integer | Feature | raw | Numeric | Internal |
+| number_diagnoses | Integer | Feature | raw | Numeric | Internal |
+| payer_code | Categorical | Feature/audit | raw | Missing replaced with Unknown; indicator retained | Potential proxy |
+| payer_code_missing | Binary | Feature | payer_code | 1 for missing, else 0 | Internal |
+| medical_specialty | Categorical | Feature/audit | raw | Missing replaced with Unknown; rare values coarsened | Potential quasi-ID |
+| medical_specialty_missing | Binary | Feature | medical_specialty | 1 for missing, else 0 | Internal |
+| diag_1_group | Categorical | Feature | diag_1 | ICD-9 mapped to clinical group | Potential quasi-ID |
+| diag_2_group | Categorical | Feature | diag_2 | ICD-9 mapped to clinical group | Potential quasi-ID |
+| diag_3_group | Categorical | Feature | diag_3 | ICD-9 mapped to clinical group | Potential quasi-ID |
+| max_glu_serum | Categorical | Feature | raw | Test result category retained | Internal |
+| A1Cresult | Categorical | Feature | raw | Test result category retained | Internal |
+| readmit_30d | Binary | Target | readmitted | 1 when `<30`, else 0; readmitted removed | Sensitive outcome |
+| active_diabetes_medication_count | Integer | Derived feature | medication columns | Count values Steady/Up/Down | Internal |
+| medication_change_count | Integer | Derived feature | change | 1 for `Ch`, else 0 | Internal |
+| total_prior_visits | Integer | Derived feature | outpatient + emergency + inpatient | Sum of prior visit counts | Internal |
+| a1c_tested | Binary | Derived feature | A1Cresult | 1 if not `None`, else 0 | Internal |
+| glucose_tested | Binary | Derived feature | max_glu_serum | 1 if not `None`, else 0 | Internal |
 
-## Reference
-Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). *Diabetes 130-US hospitals for years 1999-2008* [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J
+## Clinical diagnosis groups
+
+`circulatory`, `respiratory`, `digestive`, `diabetes`, `injury`,
+`musculoskeletal`, `genitourinary`, `neoplasms`, and `other`. V/E ICD-9 codes
+are mapped to `other`.
+
+## Excluded fields
+
+The pipeline removes original `encounter_id`, `patient_nbr`, `readmitted`,
+`weight`, extreme-missingness columns, exact duplicate/patient-repeat records,
+deceased/hospice dispositions, and zero-variance columns such as examide and
+citoglipton.

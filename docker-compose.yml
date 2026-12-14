@@ -1,0 +1,28 @@
+services:
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      BAN6800_PSEUDONYM_SALT: "${BAN6800_PSEUDONYM_SALT:?Set BAN6800_PSEUDONYM_SALT}"
+      BAN6800_ROLE: data_engineer
+      MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    command: ["python", "-m", "src.run_pipeline"]
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /app/pipeline/dags
+      BAN6800_PSEUDONYM_SALT: "${BAN6800_PSEUDONYM_SALT:?Set BAN6800_PSEUDONYM_SALT}"
+      BAN6800_ROLE: data_engineer
+    volumes:
+      - ./pipeline/dags:/app/pipeline/dags
+      - ./data:/app/data
+      - ./logs:/app/logs
+    command: ["airflow", "standalone"]

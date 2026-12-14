@@ -1,0 +1,14 @@
+{
+  "expectation_suite_name": "processed_data_suite",
+  "meta": {"description": "Model-ready diabetes readmission validation"},
+  "expectations": [
+    {"type": "expect_table_row_count_to_be_between", "kwargs": {"min_value": 5001}},
+    {"type": "expect_column_values_to_not_be_null", "kwargs": {"column": "readmit_30d"}},
+    {"type": "expect_column_values_to_be_in_set", "kwargs": {"column": "readmit_30d", "value_set": [0, 1]}},
+    {"type": "expect_column_values_to_be_unique", "kwargs": {"column": "enc_pseudo_id"}},
+    {"type": "expect_column_values_to_be_unique", "kwargs": {"column": "pat_pseudo_id"}},
+    {"type": "expect_column_values_to_be_between", "kwargs": {"column": "time_in_hospital", "min_value": 1, "max_value": 14}},
+    {"type": "expect_column_values_to_be_between", "kwargs": {"column": "num_medications", "min_value": 0}},
+    {"type": "expect_column_values_to_be_between", "kwargs": {"column": "number_inpatient", "min_value": 0}}
+  ]
+}

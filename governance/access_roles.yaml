@@ -1,0 +1,21 @@
+roles:
+  data_engineer:
+    - ingest
+    - clean
+    - transform
+    - integrate
+    - anonymize
+    - validate
+    - bias
+    - export
+  data_scientist:
+    - clean
+    - transform
+    - integrate
+    - validate
+    - bias
+  auditor:
+    - validate
+    - bias
+  viewer:
+    - validate

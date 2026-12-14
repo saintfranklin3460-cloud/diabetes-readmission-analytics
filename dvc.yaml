@@ -1,0 +1,62 @@
+stages:
+  ingest:
+    cmd: python -m src.run_pipeline
+    deps:
+      - src/data/ingest.py
+      - src/run_pipeline.py
+    outs:
+      - data/raw/diabetic_data.csv
+      - data/raw/IDs_mapping.csv
+      - data/raw/CHECKSUMS.json
+
+  clean:
+    cmd: python -m src.run_pipeline
+    deps:
+      - src/data/clean.py
+      - data/raw/diabetic_data.csv
+    outs:
+      - data/reports/cleaning_report.json
+      - data/reports/missingness.csv
+
+  transform:
+    cmd: python -m src.run_pipeline
+    deps:
+      - src/data/transform.py
+    outs:
+      - data/processed/feature_spec.json
+
+  integrate:
+    cmd: python -m src.run_pipeline
+    deps:
+      - src/data/integrate.py
+      - data/raw/IDs_mapping.csv
+
+  anonymize:
+    cmd: python -m src.run_pipeline
+    deps:
+      - src/data/anonymize.py
+    outs:
+      - data/reports/anonymization_report.json
+
+  validate:
+    cmd: python -m src.run_pipeline
+    deps:
+      - src/data/validate.py
+      - great_expectations/expectations
+
+  bias:
+    cmd: python -m src.run_pipeline
+    deps:
+      - src/fairness/bias_detection.py
+    outs:
+      - data/reports/bias_report.json
+      - data/reports/bias_report.csv
+
+  export:
+    cmd: python -m src.run_pipeline
+    deps:
+      - src/data/export.py
+    outs:
+      - data/processed/readmission_clean.parquet
+      - data/processed/readmission_clean.csv
+      - data/processed/lineage.json
