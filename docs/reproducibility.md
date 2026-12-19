@@ -8,6 +8,12 @@
   for its Airflow/Python version when deployed.
 - DVC stages in `dvc.yaml` reproduce the pipeline datasets.
 - MLflow experiment name: `module3_pipeline`.
+- Module 4 uses the local SQLite MLflow backend
+  `sqlite:///mlflow.db` and experiment `module4_readmission_model`.
+- MLflow 2.18.0 is pinned with SQLAlchemy 2.0.36 for SQLite backend compatibility.
+- Module 4 pins `pandas==2.1.3` and `numpy==1.26.4` because the existing
+  Great Expectations 1.2.4 pin requires pandas `<2.2`. DiCE is pinned to
+  `0.12.0` because DiCE 0.11 requires pandas `<2.0`.
 
 ## Randomness
 

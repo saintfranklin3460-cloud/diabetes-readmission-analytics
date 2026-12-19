@@ -35,6 +35,7 @@ airflow.cfg
 standalone_admin_password.txt
 mlruns/
 mlartifacts/
+mlflow.db
 .ipynb_checkpoints/
 
 # Local environment and secrets

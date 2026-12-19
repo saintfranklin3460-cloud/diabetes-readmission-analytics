@@ -1,0 +1,1185 @@
+{
+  "status": "completed",
+  "evaluation_partition": "validation",
+  "test_partition_used": false,
+  "selected_model": {
+    "run_id": "c27e703eaa5343369b0ccc18083aa4de",
+    "model_family": "logistic_regression",
+    "protected_in_features": false
+  },
+  "decision_threshold": 0.5848123202292617,
+  "validation_sample_count": 10498,
+  "validation_positive_rate": 0.08982663364450372,
+  "unmitigated_performance": {
+    "accuracy": 0.802438559725662,
+    "precision": 0.150710315009265,
+    "recall": 0.25874867444326616,
+    "f1": 0.19047619047619047,
+    "selection_rate": 0.15421985140026673,
+    "roc_auc": 0.6234457760590165,
+    "pr_auc": 0.1412927552189755,
+    "brier": 0.23748425476716542
+  },
+  "attribute_metrics": {
+    "race": {
+      "attribute": "race",
+      "group_metrics": [
+        {
+          "group": "AfricanAmerican",
+          "count": 1879,
+          "base_rate": 0.0920702501330495,
+          "selection_rate": 0.12613092070250134,
+          "recall": 0.20809248554913296,
+          "false_positive_rate": 0.11781946072684643,
+          "precision": 0.1518987341772152,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.07929749866950506,
+              "upper": 0.10512240553485895,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.11176157530601384,
+              "upper": 0.1423762639701969,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.1485691391941392,
+              "upper": 0.2676145836380122,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.1038961038961039,
+              "upper": 0.1333185417851364,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.10826803482587065,
+              "upper": 0.19605482775351768,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "Asian",
+          "count": 74,
+          "base_rate": 0.08108108108108109,
+          "selection_rate": 0.13513513513513514,
+          "recall": 0.16666666666666666,
+          "false_positive_rate": 0.1323529411764706,
+          "precision": 0.1,
+          "confidence": "low confidence",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.02702702702702703,
+              "upper": 0.14864864864864866,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.06756756756756757,
+              "upper": 0.21621621621621623,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.0,
+              "upper": 0.5,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.05837595907928389,
+              "upper": 0.208955223880597,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.0,
+              "upper": 0.3333333333333333,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "Caucasian",
+          "count": 7911,
+          "base_rate": 0.09151813929970927,
+          "selection_rate": 0.1633169005182657,
+          "recall": 0.27624309392265195,
+          "false_positive_rate": 0.15194100459162377,
+          "precision": 0.15479876160990713,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.08543799772468715,
+              "upper": 0.09790481607887751,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.1560453798508406,
+              "upper": 0.17046201491593982,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.24675941422594144,
+              "upper": 0.30900240305484233,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.1445474399312741,
+              "upper": 0.158979308802771,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.13726663655525445,
+              "upper": 0.17534172557727357,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "Hispanic",
+          "count": 222,
+          "base_rate": 0.08558558558558559,
+          "selection_rate": 0.13063063063063063,
+          "recall": 0.3157894736842105,
+          "false_positive_rate": 0.11330049261083744,
+          "precision": 0.20689655172413793,
+          "confidence": "low confidence",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.04954954954954955,
+              "upper": 0.12612612612612611,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.09009009009009009,
+              "upper": 0.17567567567567569,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.11764705882352941,
+              "upper": 0.5530909090909087,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.07249943681009237,
+              "upper": 0.15829586785209132,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.07542735042735044,
+              "upper": 0.3652272727272726,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "Other",
+          "count": 161,
+          "base_rate": 0.043478260869565216,
+          "selection_rate": 0.16149068322981366,
+          "recall": 0.14285714285714285,
+          "false_positive_rate": 0.16233766233766234,
+          "precision": 0.038461538461538464,
+          "confidence": "low confidence",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.018633540372670808,
+              "upper": 0.08074534161490683,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.11180124223602485,
+              "upper": 0.21739130434782608,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.0,
+              "upper": 0.5,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.10967741935483871,
+              "upper": 0.22077922077922077,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.0,
+              "upper": 0.125,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "Unknown",
+          "count": 251,
+          "base_rate": 0.055776892430278883,
+          "selection_rate": 0.099601593625498,
+          "recall": 0.0,
+          "false_positive_rate": 0.10548523206751055,
+          "precision": 0.0,
+          "confidence": "low confidence",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.027888446215139442,
+              "upper": 0.08366533864541832,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.06374501992031872,
+              "upper": 0.13545816733067728,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.0,
+              "upper": 0.0,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.06837606837606838,
+              "upper": 0.14436195545594618,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.0,
+              "upper": 0.0,
+              "valid_replicates": 500
+            }
+          }
+        }
+      ],
+      "summary": {
+        "demographic_parity_difference": 0.06371530689276769,
+        "demographic_parity_ratio": 0.6098670334143304,
+        "equalized_odds_difference": 0.3157894736842105,
+        "equal_opportunity_difference": 0.3157894736842105,
+        "disparate_impact_ratio": 0.6098670334143304,
+        "confidence_intervals_95": {
+          "demographic_parity_difference": {
+            "lower": 0.044347130544130996,
+            "upper": 0.1385753945774732,
+            "valid_replicates": 500
+          },
+          "demographic_parity_ratio": {
+            "lower": 0.30955725968307224,
+            "upper": 0.7250409927685362,
+            "valid_replicates": 500
+          },
+          "equalized_odds_difference": {
+            "lower": 0.26157544570923646,
+            "upper": 0.6,
+            "valid_replicates": 500
+          },
+          "equal_opportunity_difference": {
+            "lower": 0.26157544570923646,
+            "upper": 0.6,
+            "valid_replicates": 500
+          },
+          "disparate_impact_ratio": {
+            "lower": 0.30955725968307224,
+            "upper": 0.7250409927685362,
+            "valid_replicates": 500
+          }
+        },
+        "disparate_impact_flag": true,
+        "equalized_odds_flag": true
+      },
+      "low_confidence_group_count": 4,
+      "bootstrap_replicates": 500
+    },
+    "gender": {
+      "attribute": "gender",
+      "group_metrics": [
+        {
+          "group": "Female",
+          "count": 5586,
+          "base_rate": 0.08700322234156821,
+          "selection_rate": 0.16022198353025421,
+          "recall": 0.24074074074074073,
+          "false_positive_rate": 0.15254901960784314,
+          "precision": 0.13072625698324022,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.07984246330110992,
+              "upper": 0.0941639813820265,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.1509980307912639,
+              "upper": 0.1698890082348729,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.19916666666666666,
+              "upper": 0.28071500396253907,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.14317369945527195,
+              "upper": 0.16253999334572536,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.10957915018576268,
+              "upper": 0.15255622396456034,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "Male",
+          "count": 4912,
+          "base_rate": 0.09303745928338762,
+          "selection_rate": 0.1473941368078176,
+          "recall": 0.2778993435448578,
+          "false_positive_rate": 0.13400673400673402,
+          "precision": 0.17541436464088397,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.08448697068403908,
+              "upper": 0.10097719869706841,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.1379224348534202,
+              "upper": 0.15747658794788272,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.23732352393369344,
+              "upper": 0.32119343021125896,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.12464573892370322,
+              "upper": 0.1457866285671637,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.14542835765057988,
+              "upper": 0.20085548321101512,
+              "valid_replicates": 500
+            }
+          }
+        }
+      ],
+      "summary": {
+        "demographic_parity_difference": 0.012827846722436614,
+        "demographic_parity_ratio": 0.9199370371044348,
+        "equalized_odds_difference": 0.037158602804117064,
+        "equal_opportunity_difference": 0.037158602804117064,
+        "disparate_impact_ratio": 0.9199370371044348,
+        "confidence_intervals_95": {
+          "demographic_parity_difference": {
+            "lower": 0.00134762073867777,
+            "upper": 0.02645272331888351,
+            "valid_replicates": 500
+          },
+          "demographic_parity_ratio": {
+            "lower": 0.8385027423295323,
+            "upper": 0.9914675228572848,
+            "valid_replicates": 500
+          },
+          "equalized_odds_difference": {
+            "lower": 0.01020656469230512,
+            "upper": 0.09607149217536282,
+            "valid_replicates": 500
+          },
+          "equal_opportunity_difference": {
+            "lower": 0.0018876272272227478,
+            "upper": 0.09607149217536282,
+            "valid_replicates": 500
+          },
+          "disparate_impact_ratio": {
+            "lower": 0.8385027423295323,
+            "upper": 0.9914675228572848,
+            "valid_replicates": 500
+          }
+        },
+        "disparate_impact_flag": false,
+        "equalized_odds_flag": false
+      },
+      "low_confidence_group_count": 0,
+      "bootstrap_replicates": 500
+    },
+    "age": {
+      "attribute": "age",
+      "group_metrics": [
+        {
+          "group": "[0-10)",
+          "count": 26,
+          "base_rate": 0.0,
+          "selection_rate": 0.0,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "precision": 0.0,
+          "confidence": "low confidence",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.0,
+              "upper": 0.0,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.0,
+              "upper": 0.0,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.0,
+              "upper": 0.0,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.0,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.0,
+              "upper": 0.0,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "[10-20)",
+          "count": 74,
+          "base_rate": 0.04054054054054054,
+          "selection_rate": 0.02702702702702703,
+          "recall": 0.3333333333333333,
+          "false_positive_rate": 0.014084507042253521,
+          "precision": 0.5,
+          "confidence": "low confidence",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.0,
+              "upper": 0.08108108108108109,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.0,
+              "upper": 0.06756756756756757,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.0,
+              "upper": 1.0,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.042570422535211254,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.0,
+              "upper": 1.0,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "[20-30)",
+          "count": 164,
+          "base_rate": 0.0975609756097561,
+          "selection_rate": 0.04878048780487805,
+          "recall": 0.25,
+          "false_positive_rate": 0.02702702702702703,
+          "precision": 0.5,
+          "confidence": "low confidence",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.054878048780487805,
+              "upper": 0.14634146341463414,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.018292682926829267,
+              "upper": 0.08536585365853659,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.06666666666666667,
+              "upper": 0.5,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.006599642732659463,
+              "upper": 0.05596635367762127,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.1541666666666667,
+              "upper": 0.8458333333333328,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "[30-40)",
+          "count": 418,
+          "base_rate": 0.05263157894736842,
+          "selection_rate": 0.050239234449760764,
+          "recall": 0.2727272727272727,
+          "false_positive_rate": 0.03787878787878788,
+          "precision": 0.2857142857142857,
+          "confidence": "low confidence",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.03110047846889952,
+              "upper": 0.07541866028708129,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.03110047846889952,
+              "upper": 0.07177033492822966,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.06892857142857144,
+              "upper": 0.479638752052545,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.02012227538543328,
+              "upper": 0.05808851194082198,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.06666666666666667,
+              "upper": 0.5,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "[40-50)",
+          "count": 1044,
+          "base_rate": 0.06130268199233716,
+          "selection_rate": 0.05747126436781609,
+          "recall": 0.125,
+          "false_positive_rate": 0.053061224489795916,
+          "precision": 0.13333333333333333,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.04597701149425287,
+              "upper": 0.07617337164750955,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.044061302681992334,
+              "upper": 0.07234195402298849,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.048763881544156534,
+              "upper": 0.21728571428571414,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.03963217334276611,
+              "upper": 0.0694140507499982,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.05126388077147867,
+              "upper": 0.22972527472527468,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "[50-60)",
+          "count": 1834,
+          "base_rate": 0.06870229007633588,
+          "selection_rate": 0.08996728462377317,
+          "recall": 0.18253968253968253,
+          "false_positive_rate": 0.08313817330210772,
+          "precision": 0.1393939393939394,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.05725190839694656,
+              "upper": 0.08015267175572519,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.07768538713195201,
+              "upper": 0.10388495092693564,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.1185234375,
+              "upper": 0.2562153846153846,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.07081514570153459,
+              "upper": 0.09595837406183516,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.08871730223763,
+              "upper": 0.19063329975272458,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "[60-70)",
+          "count": 2359,
+          "base_rate": 0.08817295464179738,
+          "selection_rate": 0.12590080542602797,
+          "recall": 0.20673076923076922,
+          "false_positive_rate": 0.11808461180846118,
+          "precision": 0.1447811447811448,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.07628232301822806,
+              "upper": 0.09961848240779991,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.11146672318779144,
+              "upper": 0.13841670199236963,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.14514231096006797,
+              "upper": 0.2643973214285714,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.10317498612237927,
+              "upper": 0.13020243763076156,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.10338297059946544,
+              "upper": 0.1875066389841147,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "[70-80)",
+          "count": 2618,
+          "base_rate": 0.11191749427043544,
+          "selection_rate": 0.2043544690603514,
+          "recall": 0.2901023890784983,
+          "false_positive_rate": 0.1935483870967742,
+          "precision": 0.1588785046728972,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.10007639419404125,
+              "upper": 0.1241405653170359,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.1875286478227655,
+              "upper": 0.21983384262796027,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.23871041930189527,
+              "upper": 0.33801286615758586,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.17636031985502623,
+              "upper": 0.20959776418238782,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.12962962962962962,
+              "upper": 0.1868587705352411,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "[80-90)",
+          "count": 1724,
+          "base_rate": 0.10556844547563805,
+          "selection_rate": 0.25986078886310904,
+          "recall": 0.34065934065934067,
+          "false_positive_rate": 0.2503242542153048,
+          "precision": 0.13839285714285715,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.09106728538283063,
+              "upper": 0.11863399071925752,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.2392546403712297,
+              "upper": 0.2810469837587007,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.26663949031737494,
+              "upper": 0.4103296865759905,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.22887722000665758,
+              "upper": 0.2715434289103403,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.10764987572003472,
+              "upper": 0.16832160602039728,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "[90-100)",
+          "count": 237,
+          "base_rate": 0.12236286919831224,
+          "selection_rate": 0.350210970464135,
+          "recall": 0.41379310344827586,
+          "false_positive_rate": 0.34134615384615385,
+          "precision": 0.14457831325301204,
+          "confidence": "low confidence",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.08217299578059073,
+              "upper": 0.16255274261603367,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.2889240506329114,
+              "upper": 0.41350210970464135,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.23662464985994397,
+              "upper": 0.6079580745341615,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.2759972562262558,
+              "upper": 0.40243821712268313,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.07907622574055158,
+              "upper": 0.22975968992248047,
+              "valid_replicates": 500
+            }
+          }
+        }
+      ],
+      "summary": {
+        "demographic_parity_difference": 0.350210970464135,
+        "demographic_parity_ratio": 0.0,
+        "equalized_odds_difference": 0.41379310344827586,
+        "equal_opportunity_difference": 0.41379310344827586,
+        "disparate_impact_ratio": 0.0,
+        "confidence_intervals_95": {
+          "demographic_parity_difference": {
+            "lower": 0.2889240506329114,
+            "upper": 0.41350210970464135,
+            "valid_replicates": 500
+          },
+          "demographic_parity_ratio": {
+            "lower": 0.0,
+            "upper": 0.0,
+            "valid_replicates": 500
+          },
+          "equalized_odds_difference": {
+            "lower": 0.35384250474383305,
+            "upper": 1.0,
+            "valid_replicates": 500
+          },
+          "equal_opportunity_difference": {
+            "lower": 0.33933231314432993,
+            "upper": 1.0,
+            "valid_replicates": 500
+          },
+          "disparate_impact_ratio": {
+            "lower": 0.0,
+            "upper": 0.0,
+            "valid_replicates": 500
+          }
+        },
+        "disparate_impact_flag": true,
+        "equalized_odds_flag": true
+      },
+      "low_confidence_group_count": 5,
+      "bootstrap_replicates": 500
+    }
+  },
+  "race_gender_intersection": {
+    "computed": true,
+    "minimum_cell_count": 500,
+    "excluded_small_cells": [
+      {
+        "group": "Unknown / Female",
+        "count": 134,
+        "confidence": "low confidence"
+      },
+      {
+        "group": "Hispanic / Female",
+        "count": 132,
+        "confidence": "low confidence"
+      },
+      {
+        "group": "Unknown / Male",
+        "count": 117,
+        "confidence": "low confidence"
+      },
+      {
+        "group": "Hispanic / Male",
+        "count": 90,
+        "confidence": "low confidence"
+      },
+      {
+        "group": "Other / Male",
+        "count": 89,
+        "confidence": "low confidence"
+      },
+      {
+        "group": "Other / Female",
+        "count": 72,
+        "confidence": "low confidence"
+      },
+      {
+        "group": "Asian / Female",
+        "count": 43,
+        "confidence": "low confidence"
+      },
+      {
+        "group": "Asian / Male",
+        "count": 31,
+        "confidence": "low confidence"
+      }
+    ],
+    "metrics": {
+      "attribute": "race_x_gender",
+      "group_metrics": [
+        {
+          "group": "AfricanAmerican / Female",
+          "count": 1148,
+          "base_rate": 0.08885017421602788,
+          "selection_rate": 0.12717770034843207,
+          "recall": 0.18627450980392157,
+          "false_positive_rate": 0.121414913957935,
+          "precision": 0.13013698630136986,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.07142857142857142,
+              "upper": 0.10452961672473868,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.10888501742160278,
+              "upper": 0.14721254355400698,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.12184060228452752,
+              "upper": 0.2684112466124661,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.10278156146179403,
+              "upper": 0.14327344810473924,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.08123874549819927,
+              "upper": 0.18689849624060145,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "AfricanAmerican / Male",
+          "count": 731,
+          "base_rate": 0.09712722298221614,
+          "selection_rate": 0.12448700410396717,
+          "recall": 0.23943661971830985,
+          "false_positive_rate": 0.11212121212121212,
+          "precision": 0.18681318681318682,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.07725718194254447,
+              "upper": 0.11764705882352941,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.1012311901504788,
+              "upper": 0.146374829001368,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.13670368205727645,
+              "upper": 0.33774794801641583,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.08993891151425397,
+              "upper": 0.13471841232183565,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.102643723628692,
+              "upper": 0.2681092302778665,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "Caucasian / Female",
+          "count": 4057,
+          "base_rate": 0.08947498151343357,
+          "selection_rate": 0.1725412866650234,
+          "recall": 0.26721763085399447,
+          "false_positive_rate": 0.16323768272874933,
+          "precision": 0.13857142857142857,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.0808479171801824,
+              "upper": 0.09884150850382056,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.16131994084298742,
+              "upper": 0.18474858269657382,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.22351178922851017,
+              "upper": 0.3122628072230047,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.1519543749423925,
+              "upper": 0.1762764491532531,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.1149552960496305,
+              "upper": 0.1654470010912139,
+              "valid_replicates": 500
+            }
+          }
+        },
+        {
+          "group": "Caucasian / Male",
+          "count": 3854,
+          "base_rate": 0.09366891541255838,
+          "selection_rate": 0.15360664244940322,
+          "recall": 0.2853185595567867,
+          "false_positive_rate": 0.13999427426281133,
+          "precision": 0.17398648648648649,
+          "confidence": "standard",
+          "confidence_intervals_95": {
+            "base_rate": {
+              "lower": 0.0851063829787234,
+              "upper": 0.10262714063310846,
+              "valid_replicates": 500
+            },
+            "selection_rate": {
+              "lower": 0.14283212247016086,
+              "upper": 0.16658017644006226,
+              "valid_replicates": 500
+            },
+            "recall": {
+              "lower": 0.24151582792207793,
+              "upper": 0.3362708947885939,
+              "valid_replicates": 500
+            },
+            "false_positive_rate": {
+              "lower": 0.12958097417585668,
+              "upper": 0.1529061515533369,
+              "valid_replicates": 500
+            },
+            "precision": {
+              "lower": 0.14582760402343392,
+              "upper": 0.20443436129230785,
+              "valid_replicates": 500
+            }
+          }
+        }
+      ],
+      "summary": {
+        "demographic_parity_difference": 0.04805428256105625,
+        "demographic_parity_ratio": 0.7214911080711355,
+        "equalized_odds_difference": 0.09904404975286513,
+        "equal_opportunity_difference": 0.09904404975286513,
+        "disparate_impact_ratio": 0.7214911080711355,
+        "confidence_intervals_95": {
+          "demographic_parity_difference": {
+            "lower": 0.033350907765058946,
+            "upper": 0.07716695771979792,
+            "valid_replicates": 500
+          },
+          "demographic_parity_ratio": {
+            "lower": 0.5685088115278574,
+            "upper": 0.7958117087554937,
+            "valid_replicates": 500
+          },
+          "equalized_odds_difference": {
+            "lower": 0.04996428246626828,
+            "upper": 0.20390844092714255,
+            "valid_replicates": 500
+          },
+          "equal_opportunity_difference": {
+            "lower": 0.035867457679453645,
+            "upper": 0.20390844092714255,
+            "valid_replicates": 500
+          },
+          "disparate_impact_ratio": {
+            "lower": 0.5685088115278574,
+            "upper": 0.7958117087554937,
+            "valid_replicates": 500
+          }
+        },
+        "disparate_impact_flag": true,
+        "equalized_odds_flag": false
+      },
+      "low_confidence_group_count": 0,
+      "bootstrap_replicates": 500
+    }
+  },
+  "mitigation": {
+    "applied": true,
+    "method": "Fairlearn ThresholdOptimizer",
+    "constraint": "equalized_odds",
+    "objective": "balanced_accuracy_score",
+    "sensitive_feature_required_at_inference": "race",
+    "calibration_partition": "20% held out from the training partition; evaluated on validation",
+    "calibration_group": "race",
+    "breaches": [
+      "race: disparate impact ratio below 0.80",
+      "race: equalized odds difference above 0.10",
+      "age: disparate impact ratio below 0.80",
+      "age: equalized odds difference above 0.10",
+      "race_x_gender: disparate impact ratio below 0.80"
+    ],
+    "comparison": [
+      {
+        "model": "unmitigated_refit",
+        "accuracy": 0.8023433034863784,
+        "precision": 0.15403422982885084,
+        "recall": 0.2672322375397667,
+        "f1": 0.195424583171772,
+        "selection_rate": 0.15583920746808916,
+        "roc_auc": 0.6230625507401754,
+        "pr_auc": 0.14063491219610236,
+        "brier": 0.23678766716531602,
+        "demographic_parity_difference": 0.061500930924261496,
+        "demographic_parity_ratio": 0.6274625845774635,
+        "equalized_odds_difference": 0.3157894736842105,
+        "equal_opportunity_difference": 0.3157894736842105,
+        "disparate_impact_ratio": 0.6274625845774635,
+        "confidence_intervals_95": {
+          "demographic_parity_difference": {
+            "lower": 0.04309138944574247,
+            "upper": 0.1305665620211783,
+            "valid_replicates": 500
+          },
+          "demographic_parity_ratio": {
+            "lower": 0.3529802411973727,
+            "upper": 0.7383608640590715,
+            "valid_replicates": 500
+          },
+          "equalized_odds_difference": {
+            "lower": 0.2678812247300271,
+            "upper": 0.6,
+            "valid_replicates": 500
+          },
+          "equal_opportunity_difference": {
+            "lower": 0.2678812247300271,
+            "upper": 0.6,
+            "valid_replicates": 500
+          },
+          "disparate_impact_ratio": {
+            "lower": 0.3529802411973727,
+            "upper": 0.7383608640590715,
+            "valid_replicates": 500
+          }
+        },
+        "disparate_impact_flag": true,
+        "equalized_odds_flag": true
+      },
+      {
+        "model": "threshold_optimizer_equalized_odds",
+        "accuracy": 0.7199466565060011,
+        "precision": 0.13809351214208046,
+        "recall": 0.40402969247083775,
+        "f1": 0.20583468395461912,
+        "selection_rate": 0.26281196418365405,
+        "demographic_parity_difference": 0.10069631384372421,
+        "demographic_parity_ratio": 0.6851467369956792,
+        "equalized_odds_difference": 0.23809523809523808,
+        "equal_opportunity_difference": 0.23809523809523808,
+        "disparate_impact_ratio": 0.6851467369956792,
+        "confidence_intervals_95": {
+          "demographic_parity_difference": {
+            "lower": 0.05310829162959228,
+            "upper": 0.204039206611526,
+            "valid_replicates": 500
+          },
+          "demographic_parity_ratio": {
+            "lower": 0.47418496744728406,
+            "upper": 0.8166227944901087,
+            "valid_replicates": 500
+          },
+          "equalized_odds_difference": {
+            "lower": 0.14779600301659127,
+            "upper": 0.8333333333333334,
+            "valid_replicates": 500
+          },
+          "equal_opportunity_difference": {
+            "lower": 0.12994505494505496,
+            "upper": 0.8333333333333334,
+            "valid_replicates": 500
+          },
+          "disparate_impact_ratio": {
+            "lower": 0.47418496744728406,
+            "upper": 0.8166227944901087,
+            "valid_replicates": 500
+          }
+        },
+        "disparate_impact_flag": true,
+        "equalized_odds_flag": true
+      }
+    ],
+    "comparison_csv": "C:\\Users\\kalul\\OneDrive\\Desktop\\diabetes-readmission-analytics\\reports\\module4\\metrics\\mitigation_comparison.csv",
+    "residual_breaches": [
+      "race disparate impact ratio remains below 0.80",
+      "race equalized-odds difference remains above 0.10"
+    ],
+    "tradeoff": "Compared with the same refitted base estimator, mitigation changed accuracy by -0.082 and recall by +0.137; race DP ratio changed from 0.627 to 0.685, and equalized-odds difference from 0.316 to 0.238. These are validation-only estimates."
+  },
+  "mitigation_prediction_requires_race": true,
+  "thresholds": {
+    "minimum_group_count": 500,
+    "disparate_impact_ratio": 0.8,
+    "equalized_odds_difference": 0.1
+  },
+  "module2_findings": {
+    "race_base_rate_ratio": 0.748,
+    "age_base_rate_ratio": 0.182,
+    "asian_female_count_source_audit": 247,
+    "asian_male_count_source_audit": 241
+  },
+  "protected_included_candidate_available": false,
+  "protected_included_candidate_note": "No completed protected-in-feature model candidate was available in the Stage 2 MLflow runs; the Stage 2 training scope remains incomplete.",
+  "interpretation": "Demographic parity is not automatically the appropriate clinical goal because group base rates differ. Removing race and gender from features does not remove proxy information.",
+  "recommendation": "Research-only: retain both versions for study, but do not deploy clinically. ThresholdOptimizer modestly improved race fairness and raised recall at a substantial accuracy cost; residual fairness breaches remain, and the post-processor requires race at inference. The selected model missed provisional performance targets and has no external validation.",
+  "patient_level_rows_written": false
+}

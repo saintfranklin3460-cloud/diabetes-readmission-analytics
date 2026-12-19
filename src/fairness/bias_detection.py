@@ -11,6 +11,7 @@ import json
 import logging
 from collections.abc import Iterable
 
+import numpy as np
 import pandas as pd
 
 from src.config import (
@@ -23,6 +24,16 @@ from src.config import (
 from src.governance.audit_logger import audited
 
 LOGGER = logging.getLogger(__name__)
+
+
+def _fairlearn_count(y_true: pd.Series, y_pred: pd.Series) -> int:
+    """Return subgroup size using Fairlearn's two-array metric signature."""
+    return int(len(y_true))
+
+
+def _fairlearn_base_rate(y_true: pd.Series, y_pred: pd.Series) -> float:
+    """Return subgroup prevalence using Fairlearn's callable metric API."""
+    return float(np.mean(y_true))
 
 
 def _reference_distribution(
@@ -103,13 +114,13 @@ def representation_metrics(
 
     fairlearn_available = False
     try:
-        from fairlearn.metrics import MetricFrame, count
+        from fairlearn.metrics import MetricFrame
 
         if "readmit_30d" in working:
             _ = MetricFrame(
                 metrics={
-                    "count": count,
-                    "base_rate": "mean",
+                    "count": _fairlearn_count,
+                    "base_rate": _fairlearn_base_rate,
                 },
                 y_true=working["readmit_30d"],
                 y_pred=working["readmit_30d"],

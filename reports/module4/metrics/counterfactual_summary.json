@@ -1,0 +1,107 @@
+{
+  "model_run_id": "c27e703eaa5343369b0ccc18083aa4de",
+  "generation_method": "DiCE random sampling",
+  "candidate_sample_size": 1000,
+  "case_selection": "flagged cases nearest the selected risk threshold",
+  "requested_test_cases": 3,
+  "counterfactuals_per_case": 3,
+  "actionable_features": [
+    "num_medications",
+    "medication_change_count"
+  ],
+  "fixed_features": [
+    "A1Cresult",
+    "acarbose",
+    "acetohexamide",
+    "active_diabetes_medication_count",
+    "admission_source_id",
+    "admission_type_id",
+    "age",
+    "change",
+    "chlorpropamide",
+    "diabetesMed",
+    "diag_1_group",
+    "diag_2_group",
+    "diag_3_group",
+    "glimepiride",
+    "glipizide",
+    "glipizide-metformin",
+    "glyburide",
+    "glyburide-metformin",
+    "insulin",
+    "medical_specialty",
+    "medical_specialty_missing",
+    "metformin",
+    "metformin-pioglitazone",
+    "metformin-rosiglitazone",
+    "miglitol",
+    "nateglinide",
+    "num_lab_procedures",
+    "num_procedures",
+    "number_diagnoses",
+    "number_emergency",
+    "number_inpatient",
+    "number_outpatient",
+    "payer_code",
+    "payer_code_missing",
+    "pioglitazone",
+    "repaglinide",
+    "rosiglitazone",
+    "time_in_hospital",
+    "tolazamide",
+    "tolbutamide",
+    "total_prior_visits",
+    "troglitazone"
+  ],
+  "a1c_tested_note": "A1C tested is not an input feature in the selected model; A1Cresult is an observed model feature but is fixed here because this prototype cannot assert post-discharge actionability.",
+  "case_summaries": [
+    {
+      "case_number": 1,
+      "generated_count": 0,
+      "feasible_count": 0,
+      "mean_actionable_changes": null
+    },
+    {
+      "case_number": 2,
+      "generated_count": 0,
+      "feasible_count": 0,
+      "mean_actionable_changes": null
+    },
+    {
+      "case_number": 3,
+      "generated_count": 0,
+      "feasible_count": 0,
+      "mean_actionable_changes": null
+    }
+  ],
+  "counterfactual_summaries": [
+    {
+      "case_number": 1,
+      "candidate_number": null,
+      "feasible": false,
+      "what_would_need_to_change": "DiCE did not find a candidate within the configured constraints."
+    },
+    {
+      "case_number": 2,
+      "candidate_number": null,
+      "feasible": false,
+      "what_would_need_to_change": "DiCE did not find a candidate within the configured constraints."
+    },
+    {
+      "case_number": 3,
+      "candidate_number": null,
+      "feasible": false,
+      "what_would_need_to_change": "DiCE did not find a candidate within the configured constraints."
+    }
+  ],
+  "total_generated": 0,
+  "total_feasible": 0,
+  "limitations": [
+    "Counterfactuals are model-based what-if examples, not causal estimates.",
+    "Medication-count edits do not establish clinical feasibility or safety.",
+    "Age, protected attributes when present, prior history, and length of stay are fixed.",
+    "DiCE does not verify availability, prescribing rules, or patient preference.",
+    "No feasible counterfactuals were found in the configured sample under the immutable/actionable feature constraints."
+  ],
+  "patient_level_rows_written": false
+}

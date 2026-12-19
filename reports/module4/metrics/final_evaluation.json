@@ -1,0 +1,124 @@
+{
+  "status": "completed",
+  "evaluation_timestamp_utc": "2026-12-18T15:54:20.021885+00:00",
+  "selection_policy": "highest validation PR-AUC among completed, protected-excluded runs",
+  "selected_model": {
+    "run_id": "c27e703eaa5343369b0ccc18083aa4de",
+    "model_family": "logistic_regression",
+    "imbalance_method": "class_weight",
+    "protected_in_features": false,
+    "validation_pr_auc": 0.1412927552189755,
+    "validation_roc_auc": 0.6234457760590165
+  },
+  "threshold_selection": {
+    "threshold": 0.5848123202292617,
+    "beta": 2.0,
+    "minimum_precision": 0.15,
+    "precision_constraint_met": true,
+    "fallback_used": false,
+    "precision": 0.150710315009265,
+    "recall": 0.25874867444326616,
+    "f_beta": 0.22630309775551843,
+    "flagged_count": 1619,
+    "flagged_per_100": 15.421985140026672,
+    "recall_target": 0.7,
+    "recall_target_threshold": {
+      "threshold": 0.4611736924232275,
+      "precision": 0.11426101987899741,
+      "recall": 0.7009544008483564,
+      "flagged_count": 5785,
+      "flagged_per_100": 55.10573442560488
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.8087436898752262,
+    "precision": 0.15264187866927592,
+    "recall": 0.24814422057264052,
+    "f1": 0.1890145395799677,
+    "roc_auc": 0.6224426021172509,
+    "pr_auc": 0.14542877441370794,
+    "brier": 0.23591644295827074
+  },
+  "test_metric_confidence_intervals_95": {
+    "accuracy": {
+      "lower": 0.8008357938851319,
+      "upper": 0.8164634727116868,
+      "valid_replicates": 1000
+    },
+    "precision": {
+      "lower": 0.13515057705809175,
+      "upper": 0.16990931935578032,
+      "valid_replicates": 1000
+    },
+    "recall": {
+      "lower": 0.2203503614610302,
+      "upper": 0.27808842282215473,
+      "valid_replicates": 1000
+    },
+    "f1": {
+      "lower": 0.16835080199545496,
+      "upper": 0.2098678451116266,
+      "valid_replicates": 1000
+    },
+    "roc_auc": {
+      "lower": 0.6040284204010297,
+      "upper": 0.6414008755950331,
+      "valid_replicates": 1000
+    },
+    "pr_auc": {
+      "lower": 0.1308629152161365,
+      "upper": 0.16274632205466077,
+      "valid_replicates": 1000
+    },
+    "brier": {
+      "lower": 0.2340787787537347,
+      "upper": 0.23800029193812478,
+      "valid_replicates": 1000
+    }
+  },
+  "module2_targets": {
+    "roc_auc_target": 0.75,
+    "recall_target": 0.7,
+    "roc_auc_met": false,
+    "recall_at_selected_threshold_met": false,
+    "recall_target_workload": {
+      "threshold": 0.4611736924232275,
+      "precision": 0.11426101987899741,
+      "recall": 0.7009544008483564,
+      "flagged_count": 5785,
+      "flagged_per_100": 55.10573442560488
+    }
+  },
+  "test_baselines": [
+    {
+      "model": "dummy_most_frequent",
+      "model_family": "DummyClassifier",
+      "run_id": "",
+      "threshold": 0.5,
+      "accuracy": 0.9101819220878179,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.08981807791218212,
+      "brier": 0.08981807791218212
+    },
+    {
+      "model": "dummy_stratified",
+      "model_family": "DummyClassifier",
+      "run_id": "",
+      "threshold": 0.5,
+      "accuracy": 0.8389370416230117,
+      "precision": 0.08719646799116998,
+      "recall": 0.08377518557794274,
+      "f1": 0.08545159545700379,
+      "roc_auc": 0.49861634959098056,
+      "pr_auc": 0.08959845205453636,
+      "brier": 0.16106295837698828
+    }
+  ],
+  "test_sample_count": 10499,
+  "positive_rate_test": 0.08981807791218212,
+  "stage2_scope_note": "Only completed validation-scored runs were eligible. Random Forest, XGBoost, protected-included runs, and the interrupted SMOTE refinement were not available for this Stage 3 selection.",
+  "test_evaluated_once": true
+}
