@@ -1,0 +1,52 @@
+{
+  "evaluation_partition": "validation",
+  "test_partition_used": false,
+  "seed_list": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "baseline": {
+    "roc_auc": 0.6234457760590165,
+    "recall": 0.25874867444326616,
+    "mean_predicted_risk": 0.48033569856725183
+  },
+  "perturbation_summary": [
+    {
+      "perturbation": "missingify",
+      "auc_change_mean": -0.00807714226893143,
+      "auc_change_std": 0.006075583993111528,
+      "recall_change_mean": -0.01753269706610108,
+      "recall_change_std": 0.015439624248085454,
+      "mean_risk_change_mean": 0.00039953726246059936
+    },
+    {
+      "perturbation": "rare_category_to_other",
+      "auc_change_mean": -0.002936617994942603,
+      "auc_change_std": 0.0,
+      "recall_change_mean": -0.01272534464475078,
+      "recall_change_std": 0.0,
+      "mean_risk_change_mean": -0.0017963719229515118
+    },
+    {
+      "perturbation": "numeric_relative",
+      "auc_change_mean": -0.00021107912942490702,
+      "auc_change_std": 0.0008178676492965802,
+      "recall_change_mean": -0.0005302226935312848,
+      "recall_change_std": 0.0025119601278812197,
+      "mean_risk_change_mean": 1.6908863446069013e-05
+    },
+    {
+      "perturbation": "gaussian_noise",
+      "auc_change_mean": 8.553112628225298e-06,
+      "auc_change_std": 0.0007611648201118528,
+      "recall_change_mean": 0.0024743725698126626,
+      "recall_change_std": 0.0033693535964474733,
+      "mean_risk_change_mean": -3.835249420513683e-05
+    }
+  ],
+  "row_count": 45,
+  "patient_level_rows_written": false
+}

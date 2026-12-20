@@ -1,0 +1,114 @@
+{
+  "model_name": "readmission_risk_model",
+  "model_type": "logistic_regression",
+  "training_date_utc": "2026-12-20T02:54:42.827658+00:00",
+  "git_commit": "a6ac4ad74d1f44dc154ac943c32de783145ab4e9",
+  "mlflow_run_id": "c27e703eaa5343369b0ccc18083aa4de",
+  "data_file": "C:\\Users\\kalul\\OneDrive\\Desktop\\diabetes-readmission-analytics\\data\\processed\\readmission_clean.parquet",
+  "data_sha256": "a060cfc25a557a72ec714dd7691926b19f4e70856754f602cee860d8fd1ac209",
+  "feature_list": [
+    "age",
+    "admission_type_id",
+    "admission_source_id",
+    "time_in_hospital",
+    "payer_code",
+    "medical_specialty",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses",
+    "A1Cresult",
+    "metformin",
+    "repaglinide",
+    "nateglinide",
+    "chlorpropamide",
+    "glimepiride",
+    "acetohexamide",
+    "glipizide",
+    "glyburide",
+    "tolbutamide",
+    "pioglitazone",
+    "rosiglitazone",
+    "acarbose",
+    "miglitol",
+    "troglitazone",
+    "tolazamide",
+    "insulin",
+    "glyburide-metformin",
+    "glipizide-metformin",
+    "metformin-rosiglitazone",
+    "metformin-pioglitazone",
+    "change",
+    "diabetesMed",
+    "payer_code_missing",
+    "medical_specialty_missing",
+    "diag_1_group",
+    "diag_2_group",
+    "diag_3_group",
+    "active_diabetes_medication_count",
+    "medication_change_count",
+    "total_prior_visits"
+  ],
+  "threshold": 0.5848123202292617,
+  "test_metrics": {
+    "accuracy": 0.8087436898752262,
+    "precision": 0.15264187866927592,
+    "recall": 0.24814422057264052,
+    "f1": 0.1890145395799677,
+    "roc_auc": 0.6224426021172509,
+    "pr_auc": 0.14542877441370794,
+    "brier": 0.23591644295827074
+  },
+  "test_metric_confidence_intervals_95": {
+    "accuracy": {
+      "lower": 0.8008357938851319,
+      "upper": 0.8164634727116868,
+      "valid_replicates": 1000
+    },
+    "precision": {
+      "lower": 0.13515057705809175,
+      "upper": 0.16990931935578032,
+      "valid_replicates": 1000
+    },
+    "recall": {
+      "lower": 0.2203503614610302,
+      "upper": 0.27808842282215473,
+      "valid_replicates": 1000
+    },
+    "f1": {
+      "lower": 0.16835080199545496,
+      "upper": 0.2098678451116266,
+      "valid_replicates": 1000
+    },
+    "roc_auc": {
+      "lower": 0.6040284204010297,
+      "upper": 0.6414008755950331,
+      "valid_replicates": 1000
+    },
+    "pr_auc": {
+      "lower": 0.1308629152161365,
+      "upper": 0.16274632205466077,
+      "valid_replicates": 1000
+    },
+    "brier": {
+      "lower": 0.2340787787537347,
+      "upper": 0.23800029193812478,
+      "valid_replicates": 1000
+    }
+  },
+  "protected_in_features": false,
+  "library_versions": {
+    "python": "3.11.9",
+    "joblib": "1.4.2",
+    "mlflow": "2.18.0",
+    "sklearn": "1.5.2"
+  },
+  "onnx_export": "not created",
+  "onnx_reason": "Optional ONNX export is deferred until the API and registry contract are finalized.",
+  "model_registry_name": "readmission_risk_model",
+  "model_registry_alias": "champion",
+  "model_registry_version": "1"
+}

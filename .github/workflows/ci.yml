@@ -28,3 +28,6 @@ jobs:
 
       - name: Run tests with coverage
         run: python -m pytest
+
+      - name: Run API tests with synthetic fixtures
+        run: python -m pytest --no-cov tests/test_api.py

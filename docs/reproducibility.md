@@ -14,6 +14,9 @@
 - Module 4 pins `pandas==2.1.3` and `numpy==1.26.4` because the existing
   Great Expectations 1.2.4 pin requires pandas `<2.2`. DiCE is pinned to
   `0.12.0` because DiCE 0.11 requires pandas `<2.0`.
+- Pydantic 2.10.4 is used with FastAPI 0.115.6.
+- ONNX export is deferred for the selected logistic pipeline until its API
+  contract and serialization semantics are finalized.
 
 ## Randomness
 

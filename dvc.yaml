@@ -60,3 +60,53 @@ stages:
       - data/processed/readmission_clean.parquet
       - data/processed/readmission_clean.csv
       - data/processed/lineage.json
+
+  module4_train:
+    cmd: python -m src.models.train
+    deps:
+      - src/models/train.py
+      - src/models/preprocessing.py
+      - src/models/data_loader.py
+      - data/processed/readmission_clean.parquet
+      - data/processed/feature_spec.json
+    outs:
+      - mlflow.db
+      - models/split_indices.json
+      - reports/module4/metrics/model_comparison.csv
+
+  module4_evaluate:
+    cmd: python -m src.models.evaluate
+    deps:
+      - src/models/evaluate.py
+      - src/models/data_loader.py
+      - models/split_indices.json
+      - mlflow.db
+    outs:
+      - reports/module4/metrics/final_evaluation.json
+      - reports/module4/figures/roc_curve.png
+      - reports/module4/figures/precision_recall_curve.png
+      - reports/module4/figures/confusion_matrix.png
+      - reports/module4/figures/calibration_curve.png
+
+  module4_explain:
+    cmd: python -m src.explain.shap_global
+    deps:
+      - src/explain/shap_global.py
+      - src/explain/_common.py
+      - reports/module4/metrics/final_evaluation.json
+      - mlflow.db
+    outs:
+      - reports/module4/metrics/shap_global_summary.json
+      - reports/module4/figures/shap_summary.png
+      - reports/module4/figures/shap_bar.png
+
+  module4_fairness:
+    cmd: python -m src.fairness.mitigation
+    deps:
+      - src/fairness/fairness_metrics.py
+      - src/fairness/mitigation.py
+      - reports/module4/metrics/final_evaluation.json
+      - mlflow.db
+    outs:
+      - reports/module4/metrics/fairness_report.json
+      - reports/module4/fairness_metrics_report.md

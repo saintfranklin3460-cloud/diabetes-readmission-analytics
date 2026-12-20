@@ -78,6 +78,32 @@ python -m ruff check .
 make test
 ```
 
+## Module 4 Predictive Model
+
+Stage 8 deliverables include the model card, methodology, monitoring plan,
+fairness report, and serialized model artifacts.
+
+```bash
+make train
+make evaluate
+make explain
+make fairness
+make serve
+make test-api
+make all
+```
+
+- MLflow: `sqlite:///mlflow.db`, experiment `module4_readmission_model`
+- Serialized artifact: `models/readmission_model.joblib`
+- Metadata: `models/model_metadata.json`
+- Evaluation: `reports/module4/metrics/final_evaluation.json`
+- Fairness: `reports/module4/fairness_metrics_report.md`
+- Model card: `governance/model_card.md`
+- API usage: `docs/api_usage.md`
+
+The selected prototype missed the provisional ROC-AUC and recall targets and
+must not be used for clinical decision-making without further validation.
+
 ## Governance
 
 Review the [data governance framework](governance/data_governance_framework.md),

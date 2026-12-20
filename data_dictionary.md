@@ -6,6 +6,14 @@
 **Processed file:** `data/processed/readmission_clean.csv`
 and `readmission_clean.parquet`.
 
+## Module 4 Modeling Note
+
+The modeling matrix removes pseudonym identifiers, `glucose_tested`,
+`a1c_tested`, discharge-disposition details, mapping artifacts, and
+mapped-description columns. Race and gender are retained in the sensitive-data
+frame for fairness auditing but excluded from the selected protected-excluded
+model features. Age remains a clinical ordinal feature.
+
 | Field | Type | Role | Source | Transformation | Sensitivity |
 |---|---|---|---|---|---|
 | enc_pseudo_id | String | Key | encounter_id | Salted SHA-256 pseudonym | Restricted pseudonymous |

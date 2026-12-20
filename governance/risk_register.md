@@ -11,3 +11,9 @@
 | R7 | Residual re-identification risk | Medium | High | Rare-category coarsening, k-anonymity on [race, gender, age], external-linkage prohibition | Data Protection Representatives |
 | R8 | Pseudonym salt leakage or reuse | Low | Critical | Salt environment variable only, secret rotation, no log/report storage | Data Engineer |
 | R9 | Pipeline or source drift | Medium | High | Raw shape/checksum validation, DVC, MLflow metrics, reproducibility docs | QA |
+| R10 | Poor 30-day readmission discrimination | High | Critical | Holdout test, PR-AUC/ROC-AUC reporting, recall threshold review, no clinical deployment | Model Governance |
+| R11 | Group-level model disparities | High | High | Fairlearn metrics, n>=500 reporting floor, ThresholdOptimizer validation, residual-breach reporting | Ethics Committee/IRB |
+| R12 | Mitigation implementation requires protected attributes at inference | Medium | High | Governance approval, sensitivity/privacy review, no automatic clinical use | Data Protection Representatives |
+| R13 | Counterfactual misuse as causal treatment advice | Medium | High | Immutable/actionable constraints, explicit causal caveats, human review | Clinical SME/Model Governance |
+| R14 | Input, prediction, or calibration drift | Medium | High | PSI/KS monitoring, subgroup metric tracking, retraining triggers | QA/Model Monitoring |
+| R15 | Serialized artifact misuse or version mismatch | Low | High | Joblib checksum/metadata, MLflow alias, round-trip test, staging approval | ML Engineering |
