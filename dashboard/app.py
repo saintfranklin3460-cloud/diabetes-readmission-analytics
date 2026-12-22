@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
-import streamlit as st
+import sys
+from pathlib import Path
 
-from dashboard.components.loaders import load_json
-from dashboard.views import (
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+import streamlit as st  # noqa: E402
+
+from dashboard.components.loaders import load_json  # noqa: E402
+from dashboard.views import (  # noqa: E402
     drivers,
     examples,
     fairness,
