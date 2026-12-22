@@ -17,3 +17,6 @@
 | R13 | Counterfactual misuse as causal treatment advice | Medium | High | Immutable/actionable constraints, explicit causal caveats, human review | Clinical SME/Model Governance |
 | R14 | Input, prediction, or calibration drift | Medium | High | PSI/KS monitoring, subgroup metric tracking, retraining triggers | QA/Model Monitoring |
 | R15 | Serialized artifact misuse or version mismatch | Low | High | Joblib checksum/metadata, MLflow alias, round-trip test, staging approval | ML Engineering |
+| R16 | Misinterpretation of dashboard risk scores as clinical probability or diagnosis | High | Critical | Relative-band and percentile labels, no percentage probability, prototype disclaimer, human-review notice | Model Governance |
+| R17 | Dashboard assets become stale after model retraining | Medium | High | Asset manifest, build timestamp, rebuild Make target, versioned commit assets, redeployment check | QA/ML Engineering |
+| R18 | Public dashboard outage or unavailable deployment | Medium | Medium | Streamlit Cloud status monitoring, Hugging Face fallback instructions, pre-presentation warm-up | Platform Operations |

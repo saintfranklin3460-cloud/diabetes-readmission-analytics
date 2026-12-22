@@ -1,4 +1,4 @@
-.PHONY: setup run test validate docker-build docker-run train evaluate explain fairness serve test-api all
+.PHONY: setup run test validate docker-build docker-run train evaluate explain fairness serve test-api dashboard-assets dashboard test-dashboard api-demo all
 
 setup:
 	python -m pip install --upgrade pip
@@ -38,5 +38,17 @@ serve:
 
 test-api:
 	python -m pytest --no-cov tests/test_api.py
+
+dashboard-assets:
+	python scripts/build_dashboard_assets.py
+
+dashboard:
+	python -m streamlit run dashboard/app.py
+
+test-dashboard:
+	python -m pytest --no-cov tests/test_dashboard_assets.py tests/test_dashboard_smoke.py tests/test_scoring.py
+
+api-demo:
+	python scripts/api_demo.py
 
 all: train evaluate explain fairness

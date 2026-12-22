@@ -1,0 +1,38 @@
+{
+  "background_size": 500,
+  "case_count": 4,
+  "case_types": [
+    "true_positive",
+    "false_negative",
+    "false_positive",
+    "true_negative"
+  ],
+  "feature_values_and_identifiers_saved": false,
+  "interpretation_caveat": "Local explanations describe selected model outputs only and do not establish clinical causation.",
+  "lime_samples_per_case": 1000,
+  "mean_absolute_lime_weight_by_feature": {
+    "diabetesMed": 0.056943830372382764,
+    "diag_1_group": 0.05057884822056363,
+    "nateglinide": 0.043770583347014363,
+    "number_diagnoses": 0.04332457615158669,
+    "number_inpatient": 0.1443706031278105,
+    "payer_code_missing": 0.0477173798431709,
+    "repaglinide": 0.08020312751887908,
+    "time_in_hospital": 0.06965112125074205,
+    "tolazamide": 0.05955045818451688,
+    "total_prior_visits": 0.05241937075751703
+  },
+  "model_run_id": "c27e703eaa5343369b0ccc18083aa4de",
+  "top_lime_feature_frequency": {
+    "age": 2,
+    "diabetesMed": 4,
+    "diag_1_group": 3,
+    "diag_2_group": 2,
+    "number_emergency": 2,
+    "number_inpatient": 4,
+    "payer_code_missing": 4,
+    "repaglinide": 4,
+    "tolazamide": 2,
+    "total_prior_visits": 2
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "model_registry_alias": "champion",
+  "model_registry_name": "readmission_risk_model",
+  "model_version": "1",
+  "module2_targets": {
+    "recall_at_selected_threshold_met": false,
+    "recall_target": 0.7,
+    "recall_target_workload": {
+      "flagged_count": 5785,
+      "flagged_per_100": 55.10573442560488,
+      "precision": 0.11426101987899741,
+      "recall": 0.7009544008483564,
+      "threshold": 0.4611736924232275
+    },
+    "roc_auc_met": false,
+    "roc_auc_target": 0.75
+  },
+  "positive_rate_test": 0.08981807791218212,
+  "test_baselines": [
+    {
+      "accuracy": 0.9101819220878179,
+      "brier": 0.08981807791218212,
+      "f1": 0.0,
+      "model": "dummy_most_frequent",
+      "model_family": "DummyClassifier",
+      "pr_auc": 0.08981807791218212,
+      "precision": 0.0,
+      "recall": 0.0,
+      "roc_auc": 0.5,
+      "run_id": "",
+      "threshold": 0.5
+    },
+    {
+      "accuracy": 0.8389370416230117,
+      "brier": 0.16106295837698828,
+      "f1": 0.08545159545700379,
+      "model": "dummy_stratified",
+      "model_family": "DummyClassifier",
+      "pr_auc": 0.08959845205453636,
+      "precision": 0.08719646799116998,
+      "recall": 0.08377518557794274,
+      "roc_auc": 0.49861634959098056,
+      "run_id": "",
+      "threshold": 0.5
+    }
+  ],
+  "test_metric_confidence_intervals_95": {
+    "accuracy": {
+      "lower": 0.8008357938851319,
+      "upper": 0.8164634727116868,
+      "valid_replicates": 1000
+    },
+    "brier": {
+      "lower": 0.2340787787537347,
+      "upper": 0.23800029193812478,
+      "valid_replicates": 1000
+    },
+    "f1": {
+      "lower": 0.16835080199545496,
+      "upper": 0.2098678451116266,
+      "valid_replicates": 1000
+    },
+    "pr_auc": {
+      "lower": 0.1308629152161365,
+      "upper": 0.16274632205466077,
+      "valid_replicates": 1000
+    },
+    "precision": {
+      "lower": 0.13515057705809175,
+      "upper": 0.16990931935578032,
+      "valid_replicates": 1000
+    },
+    "recall": {
+      "lower": 0.2203503614610302,
+      "upper": 0.27808842282215473,
+      "valid_replicates": 1000
+    },
+    "roc_auc": {
+      "lower": 0.6040284204010297,
+      "upper": 0.6414008755950331,
+      "valid_replicates": 1000
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.8087436898752262,
+    "brier": 0.23591644295827074,
+    "f1": 0.1890145395799677,
+    "pr_auc": 0.14542877441370794,
+    "precision": 0.15264187866927592,
+    "recall": 0.24814422057264052,
+    "roc_auc": 0.6224426021172509
+  },
+  "test_sample_count": 10499,
+  "threshold": 0.5848123202292617,
+  "threshold_selection": {
+    "beta": 2.0,
+    "f_beta": 0.22630309775551843,
+    "fallback_used": false,
+    "flagged_count": 1619,
+    "flagged_per_100": 15.421985140026672,
+    "minimum_precision": 0.15,
+    "precision": 0.150710315009265,
+    "precision_constraint_met": true,
+    "recall": 0.25874867444326616,
+    "recall_target": 0.7,
+    "recall_target_threshold": {
+      "flagged_count": 5785,
+      "flagged_per_100": 55.10573442560488,
+      "precision": 0.11426101987899741,
+      "recall": 0.7009544008483564,
+      "threshold": 0.4611736924232275
+    },
+    "threshold": 0.5848123202292617
+  },
+  "training_date": "2026-12-20T02:54:42.827658+00:00",
+  "validation_metrics": {
+    "imbalance_method": "class_weight",
+    "model_family": "logistic_regression",
+    "protected_in_features": false,
+    "run_id": "c27e703eaa5343369b0ccc18083aa4de",
+    "validation_pr_auc": 0.1412927552189755,
+    "validation_roc_auc": 0.6234457760590165
+  }
+}

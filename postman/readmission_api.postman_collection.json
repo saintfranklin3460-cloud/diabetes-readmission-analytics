@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "Diabetes Readmission API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Model info",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/model-info"
+      }
+    },
+    {
+      "name": "Synthetic prediction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"A1Cresult\": \"Norm\",\n  \"acarbose\": \"No\",\n  \"acetohexamide\": \"No\",\n  \"active_diabetes_medication_count\": 1,\n  \"admission_source_id\": 7,\n  \"admission_type_id\": 1,\n  \"age\": \"[50-60)\",\n  \"change\": \"No\",\n  \"chlorpropamide\": \"No\",\n  \"diabetesMed\": \"Yes\",\n  \"diag_1_group\": \"circulatory\",\n  \"diag_2_group\": \"other\",\n  \"diag_3_group\": \"other\",\n  \"glimepiride\": \"No\",\n  \"glipizide\": \"No\",\n  \"glipizide-metformin\": \"No\",\n  \"glyburide\": \"No\",\n  \"glyburide-metformin\": \"No\",\n  \"insulin\": \"No\",\n  \"medical_specialty\": \"Unknown\",\n  \"medical_specialty_missing\": 0,\n  \"medication_change_count\": 0,\n  \"metformin\": \"No\",\n  \"metformin-pioglitazone\": \"No\",\n  \"metformin-rosiglitazone\": \"No\",\n  \"miglitol\": \"No\",\n  \"nateglinide\": \"No\",\n  \"num_lab_procedures\": 44,\n  \"num_medications\": 14,\n  \"num_procedures\": 1,\n  \"number_diagnoses\": 8,\n  \"number_emergency\": 0,\n  \"number_inpatient\": 0,\n  \"number_outpatient\": 0,\n  \"payer_code\": \"Unknown\",\n  \"payer_code_missing\": 0,\n  \"pioglitazone\": \"No\",\n  \"repaglinide\": \"No\",\n  \"rosiglitazone\": \"No\",\n  \"time_in_hospital\": 3,\n  \"tolazamide\": \"No\",\n  \"tolbutamide\": \"No\",\n  \"total_prior_visits\": 0,\n  \"troglitazone\": \"No\"\n}"
+        },
+        "url": "{{baseUrl}}/predict"
+      }
+    },
+    {
+      "name": "Invalid payload",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/predict"
+      }
+    },
+    {
+      "name": "Synthetic batch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"records\": [\n    {\n                \"A1Cresult\": \"Norm\",\n      \"acarbose\": \"No\",\n      \"acetohexamide\": \"No\",\n      \"active_diabetes_medication_count\": 1,\n      \"admission_source_id\": 7,\n      \"admission_type_id\": 1,\n      \"age\": \"[50-60)\",\n      \"change\": \"No\",\n      \"chlorpropamide\": \"No\",\n      \"diabetesMed\": \"Yes\",\n      \"diag_1_group\": \"circulatory\",\n      \"diag_2_group\": \"other\",\n      \"diag_3_group\": \"other\",\n      \"glimepiride\": \"No\",\n      \"glipizide\": \"No\",\n      \"glipizide-metformin\": \"No\",\n      \"glyburide\": \"No\",\n      \"glyburide-metformin\": \"No\",\n      \"insulin\": \"No\",\n      \"medical_specialty\": \"Unknown\",\n      \"medical_specialty_missing\": 0,\n      \"medication_change_count\": 0,\n      \"metformin\": \"No\",\n      \"metformin-pioglitazone\": \"No\",\n      \"metformin-rosiglitazone\": \"No\",\n      \"miglitol\": \"No\",\n      \"nateglinide\": \"No\",\n      \"num_lab_procedures\": 44,\n      \"num_medications\": 14,\n      \"num_procedures\": 1,\n      \"number_diagnoses\": 8,\n      \"number_emergency\": 0,\n      \"number_inpatient\": 0,\n      \"number_outpatient\": 0,\n      \"payer_code\": \"Unknown\",\n      \"payer_code_missing\": 0,\n      \"pioglitazone\": \"No\",\n      \"repaglinide\": \"No\",\n      \"rosiglitazone\": \"No\",\n      \"time_in_hospital\": 3,\n      \"tolazamide\": \"No\",\n      \"tolbutamide\": \"No\",\n      \"total_prior_visits\": 0,\n      \"troglitazone\": \"No\"\n    },\n    {\n      \"A1Cresult\": \">8\",\n      \"acarbose\": \"No\",\n      \"acetohexamide\": \"No\",\n      \"active_diabetes_medication_count\": 2,\n      \"admission_source_id\": 7,\n      \"admission_type_id\": 1,\n      \"age\": \"[80-90)\",\n      \"change\": \"Ch\",\n      \"chlorpropamide\": \"No\",\n      \"diabetesMed\": \"Yes\",\n      \"diag_1_group\": \"circulatory\",\n      \"diag_2_group\": \"circulatory\",\n      \"diag_3_group\": \"circulatory\",\n      \"glimepiride\": \"No\",\n      \"glipizide\": \"No\",\n      \"glipizide-metformin\": \"No\",\n      \"glyburide\": \"No\",\n      \"glyburide-metformin\": \"No\",\n      \"insulin\": \"Steady\",\n      \"medical_specialty\": \"Cardiology\",\n      \"medical_specialty_missing\": 0,\n      \"medication_change_count\": 1,\n      \"metformin\": \"No\",\n      \"metformin-pioglitazone\": \"No\",\n      \"metformin-rosiglitazone\": \"No\",\n      \"miglitol\": \"No\",\n      \"nateglinide\": \"No\",\n      \"num_lab_procedures\": 44,\n      \"num_medications\": 20,\n      \"num_procedures\": 1,\n      \"number_diagnoses\": 9,\n      \"number_emergency\": 2,\n      \"number_inpatient\": 3,\n      \"number_outpatient\": 2,\n      \"payer_code\": \"Unknown\",\n      \"payer_code_missing\": 0,\n      \"pioglitazone\": \"No\",\n      \"repaglinide\": \"No\",\n      \"rosiglitazone\": \"No\",\n      \"time_in_hospital\": 8,\n      \"tolazamide\": \"No\",\n      \"tolbutamide\": \"No\",\n      \"total_prior_visits\": 5,\n      \"troglitazone\": \"No\"\n    }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/predict/batch"
+      }
+    }
+  ]
+}

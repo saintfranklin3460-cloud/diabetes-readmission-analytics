@@ -1,0 +1,122 @@
+{
+  "high": {
+    "band": "high",
+    "percentile": 98.1615545818251,
+    "profile": {
+      "A1Cresult": ">8",
+      "age": "[80-90)",
+      "change": "Ch",
+      "diabetesMed": "Yes",
+      "diag_1_group": "Circulatory",
+      "num_medications": 20,
+      "number_diagnoses": 9,
+      "number_emergency": 2,
+      "number_inpatient": 3,
+      "number_outpatient": 2,
+      "time_in_hospital": 8
+    },
+    "risk_score": 0.7239335458059604,
+    "top_drivers": [
+      {
+        "absolute_contribution": 0.82753005,
+        "feature": "number_inpatient"
+      },
+      {
+        "absolute_contribution": 0.66749947,
+        "feature": "age"
+      },
+      {
+        "absolute_contribution": 0.2617601,
+        "feature": "repaglinide"
+      },
+      {
+        "absolute_contribution": 0.18385255,
+        "feature": "number_emergency"
+      },
+      {
+        "absolute_contribution": 0.17224912,
+        "feature": "time_in_hospital"
+      }
+    ]
+  },
+  "low": {
+    "band": "low",
+    "percentile": 1.7336635549628503,
+    "profile": {
+      "A1Cresult": "None",
+      "age": "[50-60)",
+      "change": "No",
+      "diabetesMed": "No",
+      "diag_1_group": "Other",
+      "num_medications": 8,
+      "number_diagnoses": 4,
+      "number_emergency": 0,
+      "number_inpatient": 0,
+      "number_outpatient": 0,
+      "time_in_hospital": 2
+    },
+    "risk_score": 0.2804491427388577,
+    "top_drivers": [
+      {
+        "absolute_contribution": 0.41718717,
+        "feature": "age"
+      },
+      {
+        "absolute_contribution": 0.2617601,
+        "feature": "repaglinide"
+      },
+      {
+        "absolute_contribution": 0.14756578,
+        "feature": "glipizide"
+      },
+      {
+        "absolute_contribution": 0.14013436,
+        "feature": "diabetesMed"
+      },
+      {
+        "absolute_contribution": 0.13235094,
+        "feature": "number_diagnoses"
+      }
+    ]
+  },
+  "medium": {
+    "band": "medium",
+    "percentile": 55.56296437416651,
+    "profile": {
+      "A1Cresult": ">8",
+      "age": "[70-80)",
+      "change": "Ch",
+      "diabetesMed": "Yes",
+      "diag_1_group": "Circulatory",
+      "num_medications": 14,
+      "number_diagnoses": 7,
+      "number_emergency": 1,
+      "number_inpatient": 1,
+      "number_outpatient": 1,
+      "time_in_hospital": 4
+    },
+    "risk_score": 0.4878868889825063,
+    "top_drivers": [
+      {
+        "absolute_contribution": 0.58406204,
+        "feature": "age"
+      },
+      {
+        "absolute_contribution": 0.2617601,
+        "feature": "repaglinide"
+      },
+      {
+        "absolute_contribution": 0.24136418,
+        "feature": "number_inpatient"
+      },
+      {
+        "absolute_contribution": 0.14756578,
+        "feature": "glipizide"
+      },
+      {
+        "absolute_contribution": 0.13165229,
+        "feature": "glimepiride"
+      }
+    ]
+  }
+}

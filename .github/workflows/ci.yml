@@ -31,3 +31,6 @@ jobs:
 
       - name: Run API tests with synthetic fixtures
         run: python -m pytest --no-cov tests/test_api.py
+
+      - name: Run dashboard tests with committed aggregate assets
+        run: python -m pytest --no-cov tests/test_dashboard_assets.py tests/test_dashboard_smoke.py tests/test_scoring.py

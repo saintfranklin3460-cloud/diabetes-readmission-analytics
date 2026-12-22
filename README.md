@@ -104,6 +104,31 @@ make all
 The selected prototype missed the provisional ROC-AUC and recall targets and
 must not be used for clinical decision-making without further validation.
 
+## Stakeholder dashboard
+
+Build the aggregate-only assets, then run the Streamlit dashboard:
+
+```bash
+make dashboard-assets
+make dashboard
+```
+
+Run dashboard tests:
+
+```bash
+make test-dashboard
+```
+
+Demonstrate the API:
+
+```bash
+make serve
+make api-demo
+```
+
+Deployment and Hugging Face fallback instructions are in
+[dashboard/DEPLOY.md](dashboard/DEPLOY.md).
+
 ## Governance
 
 Review the [data governance framework](governance/data_governance_framework.md),

@@ -9,7 +9,6 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-import shap
 
 from src.governance.audit_logger import utc_now, write_audit_entry
 from src.models.config_models import MODEL_DIR
@@ -90,37 +89,26 @@ class ReadmissionModelService:
             if hasattr(transformed, "toarray"):
                 transformed = transformed.toarray()
             transformed_names = list(preprocessor.get_feature_names_out())
-            try:
-                explainer = shap.LinearExplainer(
-                    classifier,
-                    np.zeros((1, transformed.shape[1])),
+            coefficients = np.asarray(classifier.coef_[0], dtype=float)
+            grouped: dict[str, float] = {}
+            for index, transformed_name in enumerate(transformed_names):
+                suffix = transformed_name.split("__", maxsplit=1)[-1]
+                matches = [
+                    name
+                    for name in self.feature_names
+                    if suffix == name or suffix.startswith(f"{name}_")
+                ]
+                original = max(matches, key=len) if matches else suffix
+                grouped.setdefault(original, 0.0)
+                values = np.asarray(transformed[:, index], dtype=float)
+                grouped[original] += float(
+                    np.mean(np.abs(values * coefficients[index]))
                 )
-                raw_values = np.asarray(
-                    explainer.shap_values(np.asarray(transformed, dtype=float)),
-                    dtype=float,
-                )
-                if raw_values.ndim == 1:
-                    raw_values = raw_values.reshape(1, -1)
-                grouped: dict[str, float] = {}
-                for index, transformed_name in enumerate(transformed_names):
-                    suffix = transformed_name.split("__", maxsplit=1)[-1]
-                    matches = [
-                        name
-                        for name in self.feature_names
-                        if suffix == name or suffix.startswith(f"{name}_")
-                    ]
-                    original = max(matches, key=len) if matches else suffix
-                    grouped.setdefault(original, 0.0)
-                    grouped[original] += float(
-                        np.abs(raw_values[:, index]).mean()
-                    )
-                top_names = sorted(
-                    grouped,
-                    key=lambda name: grouped[name],
-                    reverse=True,
-                )[:5]
-            except (TypeError, ValueError, ImportError):
-                top_names = self.feature_names[:5]
+            top_names = sorted(
+                grouped,
+                key=lambda name: grouped[name],
+                reverse=True,
+            )[:5]
         else:
             top_names = self.feature_names[:5]
 

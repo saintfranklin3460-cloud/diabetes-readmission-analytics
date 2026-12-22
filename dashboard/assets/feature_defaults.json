@@ -1,0 +1,501 @@
+{
+  "A1Cresult": {
+    "allowed": [
+      ">7",
+      ">8",
+      "Norm",
+      "Unknown"
+    ],
+    "default": "Unknown",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "acarbose": {
+    "allowed": [
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "acetohexamide": {
+    "allowed": [
+      "No",
+      "Steady"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "active_diabetes_medication_count": {
+    "allowed": null,
+    "default": 1.0,
+    "max": 6.0,
+    "min": 0.0,
+    "type": "numeric"
+  },
+  "admission_source_id": {
+    "allowed": null,
+    "default": 7.0,
+    "max": 25.0,
+    "min": 1.0,
+    "type": "numeric"
+  },
+  "admission_type_id": {
+    "allowed": null,
+    "default": 1.0,
+    "max": 8.0,
+    "min": 1.0,
+    "type": "numeric"
+  },
+  "age": {
+    "allowed": null,
+    "default": NaN,
+    "max": NaN,
+    "min": NaN,
+    "type": "numeric"
+  },
+  "change": {
+    "allowed": [
+      "Ch",
+      "No"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "chlorpropamide": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "diabetesMed": {
+    "allowed": [
+      "No",
+      "Yes"
+    ],
+    "default": "Yes",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "diag_1_group": {
+    "allowed": [
+      "circulatory",
+      "diabetes",
+      "digestive",
+      "genitourinary",
+      "injury",
+      "musculoskeletal",
+      "neoplasms",
+      "other",
+      "respiratory"
+    ],
+    "default": "circulatory",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "diag_2_group": {
+    "allowed": [
+      "circulatory",
+      "diabetes",
+      "digestive",
+      "genitourinary",
+      "injury",
+      "musculoskeletal",
+      "neoplasms",
+      "other",
+      "respiratory"
+    ],
+    "default": "other",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "diag_3_group": {
+    "allowed": [
+      "circulatory",
+      "diabetes",
+      "digestive",
+      "genitourinary",
+      "injury",
+      "musculoskeletal",
+      "neoplasms",
+      "other",
+      "respiratory"
+    ],
+    "default": "other",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "glimepiride": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "glipizide": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "glipizide-metformin": {
+    "allowed": [
+      "No",
+      "Steady"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "glyburide": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "glyburide-metformin": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "insulin": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "medical_specialty": {
+    "allowed": [
+      "Anesthesiology-Pediatric",
+      "Cardiology",
+      "Emergency/Trauma",
+      "Endocrinology",
+      "Family/GeneralPractice",
+      "Gastroenterology",
+      "Gynecology",
+      "Hematology",
+      "Hematology/Oncology",
+      "Hospitalist",
+      "InfectiousDiseases",
+      "InternalMedicine",
+      "Nephrology",
+      "Neurology",
+      "Obsterics&Gynecology-GynecologicOnco",
+      "Obstetrics",
+      "ObstetricsandGynecology",
+      "Oncology",
+      "Ophthalmology",
+      "Orthopedics",
+      "Orthopedics-Reconstructive",
+      "Osteopath",
+      "Other",
+      "Otolaryngology",
+      "Pediatrics",
+      "Pediatrics-CriticalCare",
+      "Pediatrics-Endocrinology",
+      "PhysicalMedicineandRehabilitation",
+      "Podiatry",
+      "Psychiatry",
+      "Psychology",
+      "Pulmonology",
+      "Radiologist",
+      "Radiology",
+      "Surgeon",
+      "Surgery-Cardiovascular",
+      "Surgery-Cardiovascular/Thoracic",
+      "Surgery-General",
+      "Surgery-Neuro",
+      "Surgery-Plastic",
+      "Surgery-Thoracic",
+      "Surgery-Vascular",
+      "SurgicalSpecialty",
+      "Unknown",
+      "Urology"
+    ],
+    "default": "Unknown",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "medical_specialty_missing": {
+    "allowed": null,
+    "default": 0.0,
+    "max": 1.0,
+    "min": 0.0,
+    "type": "numeric"
+  },
+  "medication_change_count": {
+    "allowed": null,
+    "default": 0.0,
+    "max": 1.0,
+    "min": 0.0,
+    "type": "numeric"
+  },
+  "metformin": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "metformin-pioglitazone": {
+    "allowed": [
+      "No",
+      "Steady"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "metformin-rosiglitazone": {
+    "allowed": [
+      "No",
+      "Steady"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "miglitol": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "nateglinide": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "num_lab_procedures": {
+    "allowed": null,
+    "default": 44.0,
+    "max": 132.0,
+    "min": 1.0,
+    "type": "numeric"
+  },
+  "num_medications": {
+    "allowed": null,
+    "default": 14.0,
+    "max": 81.0,
+    "min": 1.0,
+    "type": "numeric"
+  },
+  "num_procedures": {
+    "allowed": null,
+    "default": 1.0,
+    "max": 6.0,
+    "min": 0.0,
+    "type": "numeric"
+  },
+  "number_diagnoses": {
+    "allowed": null,
+    "default": 8.0,
+    "max": 16.0,
+    "min": 1.0,
+    "type": "numeric"
+  },
+  "number_emergency": {
+    "allowed": null,
+    "default": 0.0,
+    "max": 42.0,
+    "min": 0.0,
+    "type": "numeric"
+  },
+  "number_inpatient": {
+    "allowed": null,
+    "default": 0.0,
+    "max": 12.0,
+    "min": 0.0,
+    "type": "numeric"
+  },
+  "number_outpatient": {
+    "allowed": null,
+    "default": 0.0,
+    "max": 42.0,
+    "min": 0.0,
+    "type": "numeric"
+  },
+  "payer_code": {
+    "allowed": [
+      "BC",
+      "CH",
+      "CM",
+      "CP",
+      "DM",
+      "FR",
+      "HM",
+      "MC",
+      "MD",
+      "MP",
+      "OG",
+      "OT",
+      "PO",
+      "SI",
+      "SP",
+      "UN",
+      "Unknown",
+      "WC"
+    ],
+    "default": "Unknown",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "payer_code_missing": {
+    "allowed": null,
+    "default": 0.0,
+    "max": 1.0,
+    "min": 0.0,
+    "type": "numeric"
+  },
+  "pioglitazone": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "repaglinide": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "rosiglitazone": {
+    "allowed": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "time_in_hospital": {
+    "allowed": null,
+    "default": 3.0,
+    "max": 14.0,
+    "min": 1.0,
+    "type": "numeric"
+  },
+  "tolazamide": {
+    "allowed": [
+      "No",
+      "Steady"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "tolbutamide": {
+    "allowed": [
+      "No",
+      "Steady"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  },
+  "total_prior_visits": {
+    "allowed": null,
+    "default": 0.0,
+    "max": 49.0,
+    "min": 0.0,
+    "type": "numeric"
+  },
+  "troglitazone": {
+    "allowed": [
+      "No",
+      "Steady"
+    ],
+    "default": "No",
+    "max": null,
+    "min": null,
+    "type": "categorical"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "mitigation": {
+    "applied": true,
+    "breaches": [
+      "race: disparate impact ratio below 0.80",
+      "race: equalized odds difference above 0.10",
+      "age: disparate impact ratio below 0.80",
+      "age: equalized odds difference above 0.10",
+      "race_x_gender: disparate impact ratio below 0.80"
+    ],
+    "calibration_group": "race",
+    "calibration_partition": "20% held out from the training partition; evaluated on validation",
+    "comparison": [
+      {
+        "accuracy": 0.8023433034863784,
+        "brier": 0.23678766716531602,
+        "confidence_intervals_95": {
+          "demographic_parity_difference": {
+            "lower": 0.04309138944574247,
+            "upper": 0.1305665620211783,
+            "valid_replicates": 500
+          },
+          "demographic_parity_ratio": {
+            "lower": 0.3529802411973727,
+            "upper": 0.7383608640590715,
+            "valid_replicates": 500
+          },
+          "disparate_impact_ratio": {
+            "lower": 0.3529802411973727,
+            "upper": 0.7383608640590715,
+            "valid_replicates": 500
+          },
+          "equal_opportunity_difference": {
+            "lower": 0.2678812247300271,
+            "upper": 0.6,
+            "valid_replicates": 500
+          },
+          "equalized_odds_difference": {
+            "lower": 0.2678812247300271,
+            "upper": 0.6,
+            "valid_replicates": 500
+          }
+        },
+        "demographic_parity_difference": 0.061500930924261496,
+        "demographic_parity_ratio": 0.6274625845774635,
+        "disparate_impact_flag": true,
+        "disparate_impact_ratio": 0.6274625845774635,
+        "equal_opportunity_difference": 0.3157894736842105,
+        "equalized_odds_difference": 0.3157894736842105,
+        "equalized_odds_flag": true,
+        "f1": 0.195424583171772,
+        "model": "unmitigated_refit",
+        "pr_auc": 0.14063491219610236,
+        "precision": 0.15403422982885084,
+        "recall": 0.2672322375397667,
+        "roc_auc": 0.6230625507401754,
+        "selection_rate": 0.15583920746808916
+      },
+      {
+        "accuracy": 0.7199466565060011,
+        "confidence_intervals_95": {
+          "demographic_parity_difference": {
+            "lower": 0.05310829162959228,
+            "upper": 0.204039206611526,
+            "valid_replicates": 500
+          },
+          "demographic_parity_ratio": {
+            "lower": 0.47418496744728406,
+            "upper": 0.8166227944901087,
+            "valid_replicates": 500
+          },
+          "disparate_impact_ratio": {
+            "lower": 0.47418496744728406,
+            "upper": 0.8166227944901087,
+            "valid_replicates": 500
+          },
+          "equal_opportunity_difference": {
+            "lower": 0.12994505494505496,
+            "upper": 0.8333333333333334,
+            "valid_replicates": 500
+          },
+          "equalized_odds_difference": {
+            "lower": 0.14779600301659127,
+            "upper": 0.8333333333333334,
+            "valid_replicates": 500
+          }
+        },
+        "demographic_parity_difference": 0.10069631384372421,
+        "demographic_parity_ratio": 0.6851467369956792,
+        "disparate_impact_flag": true,
+        "disparate_impact_ratio": 0.6851467369956792,
+        "equal_opportunity_difference": 0.23809523809523808,
+        "equalized_odds_difference": 0.23809523809523808,
+        "equalized_odds_flag": true,
+        "f1": 0.20583468395461912,
+        "model": "threshold_optimizer_equalized_odds",
+        "precision": 0.13809351214208046,
+        "recall": 0.40402969247083775,
+        "selection_rate": 0.26281196418365405
+      }
+    ],
+    "comparison_csv": "C:\\Users\\kalul\\OneDrive\\Desktop\\diabetes-readmission-analytics\\reports\\module4\\metrics\\mitigation_comparison.csv",
+    "constraint": "equalized_odds",
+    "method": "Fairlearn ThresholdOptimizer",
+    "objective": "balanced_accuracy_score",
+    "residual_breaches": [
+      "race disparate impact ratio remains below 0.80",
+      "race equalized-odds difference remains above 0.10"
+    ],
+    "sensitive_feature_required_at_inference": "race",
+    "tradeoff": "Compared with the same refitted base estimator, mitigation changed accuracy by -0.082 and recall by +0.137; race DP ratio changed from 0.627 to 0.685, and equalized-odds difference from 0.316 to 0.238. These are validation-only estimates."
+  },
+  "thresholds": {
+    "disparate_impact_ratio": 0.8,
+    "equalized_odds_difference": 0.1,
+    "minimum_group_count": 500
+  }
+}
